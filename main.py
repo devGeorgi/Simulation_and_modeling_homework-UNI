@@ -2,10 +2,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-def fracture_simulation(rows=10, cols=10, breaking_point=10, delay=0.5, forceadd = 0.5 ):
+def fracture_simulation(rows=10, cols=10, breaking_point=10, delay=0.5, forceadd = 0.3 ):
     total_cells = rows * cols
     timestep = 1
-    network = np.round(np.random.uniform(0, breaking_point * 0.39, (rows, cols)), 2)  # Initialize grid values below breaking
+    network = np.round(np.random.uniform(0, breaking_point * 0.39, (rows, cols)), 2) 
     finished = np.zeros((rows, cols), dtype=int)
     ai = np.random.randint(rows)
     aj = np.random.randint(cols)
@@ -18,7 +18,7 @@ def fracture_simulation(rows=10, cols=10, breaking_point=10, delay=0.5, forceadd
         (0.5, 0, 0),  # Dark red just above breaking_point
         (0, 0, 0)   # Black for anomalies beyond the anomaly threshold
     ]
-    nodes = [0.0, breaking_point / ab, 0.9, 1.0]  # Normalized points based on breaking_point and anomaly threshold
+    nodes = [0.0, breaking_point / ab, 0.9, 1.0] 
     custom_cmap = LinearSegmentedColormap.from_list("enhanced_cmap", list(zip(nodes, colors)))
 
     # Initialize the plot
