@@ -2,14 +2,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-def fracture_simulation(rows=10, cols=10, breaking_point=10, delay=0.5, forceadd = 0.3 ):
+def fracture_simulation(rows=10, cols=10, breaking_point=1, delay=0.5, forceadd = 0.01 ):
     total_cells = rows * cols
     timestep = 1
     network = np.round(np.random.uniform(0, breaking_point * 0.39, (rows, cols)), 2) 
     finished = np.zeros((rows, cols), dtype=int)
     ai = np.random.randint(rows)
     aj = np.random.randint(cols)
-    ab = np.round(np.random.uniform(breaking_point, breaking_point * 2), 2)
+    ab = np.round(np.random.uniform(breaking_point * 9, breaking_point * 11), 2)
 
     # Dynamically adjust the color map based on breaking_point
     colors = [
