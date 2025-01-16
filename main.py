@@ -3,7 +3,6 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 def fracture_simulation(rows=10, cols=10, breaking_point=1, delay=0.5, forceadd = 0.01 ):
-    total_cells = rows * cols
     timestep = 1
     network = np.round(np.random.uniform(0, breaking_point * 0.39, (rows, cols)), 2) 
     finished = np.zeros((rows, cols), dtype=int)
@@ -64,18 +63,24 @@ def fracture_simulation(rows=10, cols=10, breaking_point=1, delay=0.5, forceadd 
                     if finished[i][j] > -1:
                         network[i][j] += forceadd
                         if network[i][j] >= breaking_point:
-                            if i == ai and j == aj and not network[i][j] > ab:
-                                continue
-                            finished[i][j] = 1
-                            if i > 0:
-                                network[i-1][j] += network[i][j] / 4
-                            if i < rows - 1:
-                                network[i+1][j] += network[i][j] / 4
-                            if j > 0:
-                                network[i][j-1] += network[i][j] / 4
-                            if j < cols - 1:
-                                network[i][j+1] += network[i][j] / 4
-                            network[i][j] = 0
+                            if network[i][j] >= breaking_point:
+                                # if the cell at row i and col j the cell where the anomaly is and
+                                # the anomaly value is less than the breaking point
+                                # then move on
+                                if i == ai and j == aj and not network[i][j] >= ab:
+                                    continue
+                                finished[i][j] = 1
+                                energy_to_distribute = network[i][j] / 4  # Store the energy to distribute
+                                if i > 0:
+                                    network[i-1][j] += energy_to_distribute
+                                if i < rows - 1:
+                                    network[i+1][j] += energy_to_distribute
+                                if j > 0:
+                                    network[i][j-1] += energy_to_distribute
+                                if j < cols - 1:
+                                    network[i][j+1] += energy_to_distribute
+                                network[i][j] = 0  # Reset the cell after distributing energy
+
 
     except KeyboardInterrupt:
         print("Simulation terminated by user.")
