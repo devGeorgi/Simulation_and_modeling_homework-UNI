@@ -16,10 +16,10 @@ def fracture_simulation(rows=32, cols=32, breaking_point=10, delay=0, forceadd=0
     anomaly_coords = [(center_row - 1, center_col - 1), (center_row - 1, center_col),
                       (center_row, center_col - 1), (center_row, center_col)]
     anomaly_breaking_points = {
-        (center_row - 1, center_col - 1): np.round(np.random.uniform(breaking_point * 9, breaking_point * 11), 2),
-        (center_row - 1, center_col): np.round(np.random.uniform(breaking_point * 9, breaking_point * 11), 2),
-        (center_row, center_col - 1): np.round(np.random.uniform(breaking_point * 9, breaking_point * 11), 2),
-        (center_row, center_col): np.round(np.random.uniform(breaking_point * 9, breaking_point * 11), 2)
+        (center_row - 1, center_col - 1): breaking_point * 8,
+        (center_row - 1, center_col): breaking_point * 8,
+        (center_row, center_col - 1): breaking_point * 8,
+        (center_row, center_col): breaking_point * 8
     }
 
     # Dynamically adjust the color map based on breaking_point
@@ -51,6 +51,7 @@ def fracture_simulation(rows=32, cols=32, breaking_point=10, delay=0, forceadd=0
                 break
 
             ax1.set_title(f'Energy Levels Visualization (Timestep: {timestep})')
+            ax1.set_xlabel("Anomaly: 2x2 at center", fontsize=10) 
 
             broken_this_step = 0
             energy_redistributed = 0
@@ -112,6 +113,10 @@ def fracture_simulation(rows=32, cols=32, breaking_point=10, delay=0, forceadd=0
                 fig.canvas.flush_events()
 
             timestep += 1
+
+            # Stop the simulation after 100 timesteps
+            if timestep > 500:
+                break
 
     except KeyboardInterrupt:
         print("Simulation terminated by user.")
